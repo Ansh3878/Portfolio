@@ -12,7 +12,6 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
     toast({
       title: "Message sent!",
       description: "Thank you for your message. I'll get back to you soon!",
@@ -28,80 +27,92 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 px-6 section-fade-in" data-testid="contact-section">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-5xl font-bold mb-8 text-gradient" data-testid="contact-title">
-          Let's Work Together
-        </h2>
-        <p className="text-xl text-white/70 mb-12 max-w-2xl mx-auto" data-testid="contact-subtitle">
-          Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
-        </p>
-        
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="glass-morphism p-8 rounded-2xl hover-lift" data-testid="contact-email">
-            <div className="text-4xl mb-4">📧</div>
-            <h3 className="text-xl font-bold mb-2 text-apple-blue">Email Me</h3>
-            <p className="text-white/70">anshul.sharma@email.com</p>
-          </div>
-          <div className="glass-morphism p-8 rounded-2xl hover-lift" data-testid="contact-linkedin">
-            <div className="text-4xl mb-4">💼</div>
-            <h3 className="text-xl font-bold mb-2 text-apple-blue">LinkedIn</h3>
-            <p className="text-white/70">linkedin.com/in/anshulsharma</p>
-          </div>
+    <section id="contact" className="py-24 px-6 section-animate" data-testid="contact-section">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-light text-gradient mb-4 stagger-child" data-testid="contact-title">
+            Let's Work Together
+          </h2>
+          <p className="text-muted max-w-2xl mx-auto stagger-child" data-testid="contact-subtitle">
+            Ready to bring your ideas to life? Let's discuss your next project.
+          </p>
         </div>
+        
+        <div className="grid md:grid-cols-2 gap-12 mb-16">
+          <div className="space-y-8">
+            <div className="stagger-child" data-testid="contact-email">
+              <h3 className="text-lg font-medium text-primary mb-2">Email</h3>
+              <a href="mailto:anshul.sharma@email.com" className="text-accent hover:text-primary transition-colors">
+                anshul.sharma@email.com
+              </a>
+            </div>
+            <div className="stagger-child" data-testid="contact-linkedin">
+              <h3 className="text-lg font-medium text-primary mb-2">LinkedIn</h3>
+              <a href="https://linkedin.com/in/anshulsharma" className="text-accent hover:text-primary transition-colors">
+                linkedin.com/in/anshulsharma
+              </a>
+            </div>
+            <div className="stagger-child" data-testid="contact-phone">
+              <h3 className="text-lg font-medium text-primary mb-2">Phone</h3>
+              <a href="tel:+1234567890" className="text-accent hover:text-primary transition-colors">
+                +1 (234) 567-890
+              </a>
+            </div>
+          </div>
 
-        <div className="glass-morphism p-8 rounded-2xl max-w-2xl mx-auto" data-testid="contact-form-container">
-          <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
-            <div className="grid md:grid-cols-2 gap-6">
+          <div className="minimal-card p-8 rounded-lg stagger-child" data-testid="contact-form-container">
+            <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className="w-full p-4 bg-surface border border-white/10 rounded-lg focus:border-accent focus:outline-none transition-all text-primary placeholder-muted"
+                  data-testid="input-name"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full p-4 bg-surface border border-white/10 rounded-lg focus:border-accent focus:outline-none transition-all text-primary placeholder-muted"
+                  data-testid="input-email"
+                />
+              </div>
               <input
                 type="text"
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
+                name="subject"
+                placeholder="Subject"
+                value={formData.subject}
                 onChange={handleChange}
                 required
-                className="w-full p-4 bg-white/5 border border-white/10 rounded-xl focus:border-apple-blue focus:outline-none transition-colors text-white placeholder-white/50"
-                data-testid="input-name"
+                className="w-full p-4 bg-surface border border-white/10 rounded-lg focus:border-accent focus:outline-none transition-all text-primary placeholder-muted"
+                data-testid="input-subject"
               />
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                value={formData.email}
+              <textarea
+                rows={5}
+                name="message"
+                placeholder="Message"
+                value={formData.message}
                 onChange={handleChange}
                 required
-                className="w-full p-4 bg-white/5 border border-white/10 rounded-xl focus:border-apple-blue focus:outline-none transition-colors text-white placeholder-white/50"
-                data-testid="input-email"
+                className="w-full p-4 bg-surface border border-white/10 rounded-lg focus:border-accent focus:outline-none transition-all resize-none text-primary placeholder-muted"
+                data-testid="textarea-message"
               />
-            </div>
-            <input
-              type="text"
-              name="subject"
-              placeholder="Subject"
-              value={formData.subject}
-              onChange={handleChange}
-              required
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-xl focus:border-apple-blue focus:outline-none transition-colors text-white placeholder-white/50"
-              data-testid="input-subject"
-            />
-            <textarea
-              rows={5}
-              name="message"
-              placeholder="Your Message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-xl focus:border-apple-blue focus:outline-none transition-colors resize-none text-white placeholder-white/50"
-              data-testid="textarea-message"
-            />
-            <button
-              type="submit"
-              className="w-full bg-apple-blue hover:bg-apple-blue/80 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
-              data-testid="button-send-message"
-            >
-              Send Message
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="w-full bg-accent hover:bg-accent/80 text-white py-4 rounded-lg font-medium transition-all duration-300"
+                data-testid="button-send-message"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>

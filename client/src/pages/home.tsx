@@ -10,36 +10,45 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   useEffect(() => {
-    // Intersection Observer for animations
+    // Enhanced scroll animations with stagger effect
     const observerOptions = {
       threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      rootMargin: '0px 0px -80px 0px'
     };
     
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          
+          // Stagger children animations
+          const children = entry.target.querySelectorAll('.stagger-child');
+          children.forEach((child, index) => {
+            setTimeout(() => {
+              child.classList.add('visible');
+            }, index * 150);
+          });
         }
       });
     }, observerOptions);
     
-    document.querySelectorAll('.section-fade-in').forEach(section => {
+    // Observe section animations
+    document.querySelectorAll('.section-animate').forEach(section => {
       observer.observe(section);
     });
 
-    // Parallax effect for floating shapes
+    // Smooth parallax scrolling for subtle elements
     const handleScroll = () => {
       const scrolled = window.pageYOffset;
-      const shapes = document.querySelectorAll('.floating-shape');
+      const parallaxElements = document.querySelectorAll('.parallax');
       
-      shapes.forEach((shape, index) => {
-        const speed = 0.1 + (index * 0.05);
-        (shape as HTMLElement).style.transform = `translateY(${scrolled * speed}px)`;
+      parallaxElements.forEach((element, index) => {
+        const speed = 0.05 * (index + 1);
+        (element as HTMLElement).style.transform = `translateY(${scrolled * speed}px)`;
       });
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       observer.disconnect();
@@ -48,14 +57,9 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="bg-darker text-white overflow-x-hidden scroll-smooth">
+    <div className="bg-main text-primary overflow-x-hidden scroll-smooth">
       <ParticleBackground />
       
-      {/* Floating Shapes */}
-      <div className="floating-shape w-64 h-64 top-20 left-10 opacity-30 animate-float" style={{animationDelay: '0s'}}></div>
-      <div className="floating-shape w-48 h-48 top-1/2 right-20 opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
-      <div className="floating-shape w-32 h-32 bottom-40 left-1/4 opacity-25 animate-float" style={{animationDelay: '4s'}}></div>
-
       <Navigation />
       <HeroSection />
       <AboutSection />

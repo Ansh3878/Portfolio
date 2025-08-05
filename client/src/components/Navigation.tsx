@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,10 +20,10 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 glass-morphism" data-testid="navigation">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+    <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-main/80 border-b border-white/5" data-testid="navigation">
+      <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
-          <div className="text-2xl font-bold text-gradient" data-testid="logo">AS</div>
+          <div className="text-xl font-semibold text-gradient" data-testid="logo">Anshul Sharma</div>
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
@@ -32,7 +31,7 @@ export default function Navigation() {
               <button
                 key={item.href}
                 onClick={() => scrollToSection(item.href)}
-                className="text-white/80 hover:text-white transition-colors duration-300"
+                className="text-secondary hover:text-accent transition-all duration-300 font-medium text-sm"
                 data-testid={`nav-${item.label.toLowerCase()}`}
               >
                 {item.label}
@@ -43,21 +42,23 @@ export default function Navigation() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden"
+            className="md:hidden flex flex-col space-y-1"
             data-testid="menu-toggle"
           >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <div className={`w-5 h-0.5 bg-primary transition-transform ${isMenuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></div>
+            <div className={`w-5 h-0.5 bg-primary transition-opacity ${isMenuOpen ? 'opacity-0' : ''}`}></div>
+            <div className={`w-5 h-0.5 bg-primary transition-transform ${isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></div>
           </button>
         </div>
         
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4" data-testid="mobile-menu">
+          <div className="md:hidden mt-6 pb-4 space-y-4" data-testid="mobile-menu">
             {navItems.map((item) => (
               <button
                 key={item.href}
                 onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left py-2 text-white/80 hover:text-white transition-colors duration-300"
+                className="block w-full text-left text-secondary hover:text-accent transition-colors duration-300 font-medium"
                 data-testid={`mobile-nav-${item.label.toLowerCase()}`}
               >
                 {item.label}

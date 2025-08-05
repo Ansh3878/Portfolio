@@ -24,11 +24,15 @@
   --ring: hsl(240, 4.9%, 83.9%);
   --radius: 0.5rem;
   
-  /* Custom portfolio colors */
-  --apple-blue: hsl(207, 100%, 52%);
-  --apple-green: hsl(145, 70%, 50%);
-  --dark-surface: hsl(0, 0%, 10%);
-  --darker: hsl(0, 0%, 4%);
+  /* Minimalist portfolio colors */
+  --accent-primary: hsl(220, 90%, 60%);
+  --accent-secondary: hsl(220, 70%, 50%);
+  --surface: hsl(220, 15%, 8%);
+  --surface-light: hsl(220, 12%, 12%);
+  --background-main: hsl(220, 20%, 4%);
+  --text-primary: hsl(0, 0%, 95%);
+  --text-secondary: hsl(0, 0%, 70%);
+  --text-muted: hsl(0, 0%, 50%);
 }
 
 @layer base {
@@ -37,7 +41,7 @@
   }
 
   body {
-    @apply font-sans antialiased bg-darker text-foreground overflow-x-hidden;
+    @apply font-sans antialiased bg-main text-primary overflow-x-hidden;
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
   }
 
@@ -47,120 +51,160 @@
 }
 
 @layer components {
-  .glass-morphism {
-    background: rgba(26, 26, 26, 0.4);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .minimal-card {
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .minimal-card:hover {
+    background: var(--surface-light);
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
   }
   
   .text-gradient {
-    background: linear-gradient(135deg, hsl(207, 100%, 52%), hsl(145, 70%, 50%));
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   
-  .hover-lift {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  .section-animate {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   
-  .hover-lift:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 40px rgba(0, 122, 255, 0.3);
+  .section-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
   
-  .skill-card {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-style: preserve-3d;
-  }
-  
-  .skill-card:hover {
-    transform: rotateY(10deg) rotateX(5deg) scale(1.05);
-    box-shadow: 0 25px 50px rgba(0, 122, 255, 0.4);
-  }
-  
-  .floating-shape {
-    position: absolute;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(52, 199, 89, 0.1));
-    pointer-events: none;
-  }
-
-  .section-fade-in {
+  .stagger-child {
     opacity: 0;
     transform: translateY(30px);
-    transition: all 0.8s ease-out;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   
-  .section-fade-in.visible {
+  .stagger-child.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .skill-progress {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .skill-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    transform: translateX(-100%);
+    transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .skill-progress-bar.animate {
+    transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .bg-main {
+    background-color: var(--background-main);
+  }
+  
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  
+  .bg-surface-light {
+    background-color: var(--surface-light);
+  }
+  
+  .text-primary {
+    color: var(--text-primary);
+  }
+  
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  
+  .text-muted {
+    color: var(--text-muted);
+  }
+  
+  .text-accent {
+    color: var(--accent-primary);
+  }
+  
+  .bg-accent {
+    background-color: var(--accent-primary);
+  }
+  
+  .border-accent {
+    border-color: var(--accent-primary);
+  }
+}
+
+/* Smooth Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@layer utilities {
-  .bg-darker {
-    background-color: hsl(0, 0%, 4%);
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
   }
-  
-  .bg-dark-surface {
-    background-color: hsl(0, 0%, 10%);
-  }
-  
-  .text-apple-blue {
-    color: hsl(207, 100%, 52%);
-  }
-  
-  .text-apple-green {
-    color: hsl(145, 70%, 50%);
-  }
-  
-  .bg-apple-blue {
-    background-color: hsl(207, 100%, 52%);
-  }
-  
-  .bg-apple-green {
-    background-color: hsl(145, 70%, 50%);
-  }
-  
-  .border-apple-blue {
-    border-color: hsl(207, 100%, 52%);
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-@keyframes pulse-subtle {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-@keyframes slide-up {
-  from { transform: translateY(50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-@keyframes scale-in {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 3s ease-in-out infinite;
-}
-
-.animate-slide-up {
-  animation: slide-up 0.8s ease-out;
+.animate-slide-in-right {
+  animation: slideInRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .animate-scale-in {
-  animation: scale-in 0.6s ease-out;
+  animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }

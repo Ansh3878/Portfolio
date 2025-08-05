@@ -3,7 +3,6 @@ import SkillCard from './SkillCard';
 export default function SkillsSection() {
   const skillCategories = [
     {
-      icon: '⚛️',
       title: 'Frontend Development',
       testId: 'skill-card-frontend',
       skills: [
@@ -13,7 +12,6 @@ export default function SkillsSection() {
       ],
     },
     {
-      icon: '🚀',
       title: 'Backend Development',
       testId: 'skill-card-backend',
       skills: [
@@ -23,7 +21,6 @@ export default function SkillsSection() {
       ],
     },
     {
-      icon: '🎨',
       title: 'UI/UX Design',
       testId: 'skill-card-design',
       skills: [
@@ -33,7 +30,6 @@ export default function SkillsSection() {
       ],
     },
     {
-      icon: '📱',
       title: 'Mobile Development',
       testId: 'skill-card-mobile',
       skills: [
@@ -43,7 +39,6 @@ export default function SkillsSection() {
       ],
     },
     {
-      icon: '☁️',
       title: 'DevOps & Cloud',
       testId: 'skill-card-devops',
       skills: [
@@ -53,7 +48,6 @@ export default function SkillsSection() {
       ],
     },
     {
-      icon: '🤖',
       title: 'AI & Machine Learning',
       testId: 'skill-card-ai',
       skills: [
@@ -65,16 +59,20 @@ export default function SkillsSection() {
   ];
 
   return (
-    <section id="skills" className="py-20 px-6 section-fade-in" data-testid="skills-section">
+    <section id="skills" className="py-24 px-6 section-animate" data-testid="skills-section">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-5xl font-bold text-center mb-16 text-gradient" data-testid="skills-title">
-          Skills & Expertise
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-light text-gradient mb-4 stagger-child" data-testid="skills-title">
+            Skills & Expertise
+          </h2>
+          <p className="text-muted max-w-2xl mx-auto stagger-child">
+            Technologies and tools I use to bring ideas to life
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
             <SkillCard
               key={index}
-              icon={category.icon}
               title={category.title}
               skills={category.skills}
               testId={category.testId}

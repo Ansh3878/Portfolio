@@ -2,90 +2,95 @@ export default function ProjectsSection() {
   const projects = [
     {
       title: 'E-Commerce Platform',
-      description: 'Full-stack e-commerce solution with React, Node.js, and Stripe integration.',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300',
-      tags: ['React', 'Node.js', 'MongoDB'],
+      description: 'Modern e-commerce solution with seamless payment integration and responsive design.',
+      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
       testId: 'project-ecommerce',
     },
     {
       title: 'Social Media App',
-      description: 'Cross-platform mobile app built with React Native and Firebase backend.',
-      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300',
+      description: 'Cross-platform mobile application with real-time messaging and social features.',
       tags: ['React Native', 'Firebase', 'Redux'],
       testId: 'project-social',
     },
     {
       title: 'AI Analytics Dashboard',
-      description: 'Machine learning powered analytics platform with real-time data processing.',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300',
-      tags: ['Python', 'TensorFlow', 'Flask'],
+      description: 'Machine learning powered analytics platform with real-time data visualization.',
+      tags: ['Python', 'TensorFlow', 'React'],
       testId: 'project-ai',
+    },
+    {
+      title: 'Portfolio Website',
+      description: 'Minimalist portfolio showcasing modern design principles and smooth animations.',
+      tags: ['TypeScript', 'Tailwind', 'Framer Motion'],
+      testId: 'project-portfolio',
+    },
+    {
+      title: 'Task Management App',
+      description: 'Collaborative project management tool with team collaboration features.',
+      tags: ['Vue.js', 'Express', 'PostgreSQL'],
+      testId: 'project-tasks',
+    },
+    {
+      title: 'Weather Dashboard',
+      description: 'Real-time weather tracking application with location-based forecasts.',
+      tags: ['React', 'OpenWeather API', 'Charts.js'],
+      testId: 'project-weather',
     },
   ];
 
-  const tagColors = {
-    'React': 'bg-apple-blue/20',
-    'Node.js': 'bg-apple-green/20',
-    'MongoDB': 'bg-purple-500/20',
-    'React Native': 'bg-apple-blue/20',
-    'Firebase': 'bg-orange-500/20',
-    'Redux': 'bg-yellow-500/20',
-    'Python': 'bg-apple-green/20',
-    'TensorFlow': 'bg-red-500/20',
-    'Flask': 'bg-blue-500/20',
-  };
-
   return (
-    <section id="projects" className="py-20 px-6 section-fade-in" data-testid="projects-section">
+    <section id="projects" className="py-24 px-6 section-animate" data-testid="projects-section">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-5xl font-bold text-center mb-16 text-gradient" data-testid="projects-title">
-          Featured Projects
-        </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-light text-gradient mb-4 stagger-child" data-testid="projects-title">
+            Featured Projects
+          </h2>
+          <p className="text-muted max-w-2xl mx-auto stagger-child">
+            A selection of projects that showcase my skills and creativity
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="glass-morphism rounded-2xl overflow-hidden hover-lift"
+              className="minimal-card p-6 rounded-lg group stagger-child"
               data-testid={project.testId}
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-48 object-cover"
-                data-testid={`${project.testId}-image`}
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-apple-blue" data-testid={`${project.testId}-title`}>
+              <div className="mb-4">
+                <h3 className="text-xl font-medium text-primary mb-3 group-hover:text-accent transition-colors" data-testid={`${project.testId}-title`}>
                   {project.title}
                 </h3>
-                <p className="text-white/70 mb-4" data-testid={`${project.testId}-description`}>
+                <p className="text-secondary leading-relaxed mb-4" data-testid={`${project.testId}-description`}>
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tagIndex}
-                      className={`px-3 py-1 rounded-full text-sm ${tagColors[tag as keyof typeof tagColors] || 'bg-gray-500/20'}`}
-                      data-testid={`${project.testId}-tag-${tag.toLowerCase()}`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex space-x-4">
-                  <button 
-                    className="text-apple-blue hover:text-white transition-colors"
-                    data-testid={`${project.testId}-demo`}
+              </div>
+              
+              <div className="flex flex-wrap gap-2 mb-6">
+                {project.tags.map((tag, tagIndex) => (
+                  <span
+                    key={tagIndex}
+                    className="px-3 py-1 text-xs bg-surface-light text-muted border border-white/5 rounded-full"
+                    data-testid={`${project.testId}-tag-${tag.toLowerCase()}`}
                   >
-                    Live Demo
-                  </button>
-                  <button 
-                    className="text-white/70 hover:text-white transition-colors"
-                    data-testid={`${project.testId}-github`}
-                  >
-                    GitHub
-                  </button>
-                </div>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              
+              <div className="flex space-x-6 text-sm">
+                <button 
+                  className="text-accent hover:text-primary transition-colors font-medium"
+                  data-testid={`${project.testId}-demo`}
+                >
+                  View Project
+                </button>
+                <button 
+                  className="text-muted hover:text-secondary transition-colors font-medium"
+                  data-testid={`${project.testId}-github`}
+                >
+                  Source Code
+                </button>
               </div>
             </div>
           ))}

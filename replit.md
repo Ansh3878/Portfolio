@@ -2,13 +2,15 @@
 
 ## Overview
 
-This is a modern full-stack portfolio website built with React and Express.js. The application showcases a developer's skills, projects, and contact information with an elegant dark theme and smooth animations. It features a single-page application design with sections for hero/home, about, skills, projects, and contact information.
+This is a modern, minimalistic portfolio website built with React and Express.js. The application showcases Anshul Sharma's skills, projects, and contact information with a clean dark theme and sophisticated scroll animations. It features a single-page application design with sections for hero/home, about, skills, projects, and contact information.
 
-The portfolio includes interactive elements like particle backgrounds, 3D animations using Three.js, smooth scrolling navigation, and a contact form with toast notifications. The design emphasizes modern web aesthetics with glassmorphism effects, gradient text, and responsive layouts.
+The portfolio emphasizes minimalist design principles with subtle particle backgrounds, smooth scroll-triggered animations, clean typography, and professional layouts. The design focuses on content hierarchy and readability while maintaining visual interest through carefully crafted animations and micro-interactions.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Design preference: Minimalistic and clean design, professional appearance without childish elements.
+Animation preference: Smooth scroll animations, subtle transitions, sophisticated effects.
 
 ## System Architecture
 
@@ -17,12 +19,13 @@ The client-side is built as a React SPA using Vite as the build tool and develop
 
 - **Routing**: Uses Wouter for lightweight client-side routing
 - **State Management**: React Query for server state management and built-in React hooks for local state
-- **UI Framework**: Custom component library based on Radix UI primitives with shadcn/ui styling
-- **Styling**: Tailwind CSS with custom CSS variables for theming, including dark mode support
-- **Animations**: CSS-based animations with Intersection Observer for scroll-triggered effects
-- **3D Graphics**: Three.js integration for interactive 3D elements
+- **UI Framework**: Minimalist design system with clean, professional components
+- **Styling**: Tailwind CSS with custom CSS variables for a refined color palette and typography
+- **Animations**: Sophisticated scroll-triggered animations using Intersection Observer with staggered effects
+- **3D Graphics**: Subtle Three.js integration for ambient 3D elements
+- **Particle System**: Custom canvas-based particle background with reduced visual noise
 
-The frontend structure separates concerns with dedicated directories for components, pages, hooks, and utilities. Components are organized into UI primitives and feature-specific components.
+The frontend emphasizes clean design principles, removing unnecessary visual clutter while maintaining engaging user interactions. Components are designed to be content-focused with professional aesthetics.
 
 ### Backend Architecture
 The server-side uses Express.js with a minimal REST API structure:
